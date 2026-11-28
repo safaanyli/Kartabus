@@ -1,0 +1,1608 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*.php';
+@source '../../../../resources/views/filament/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.fi-body {
+    --topbar-height: 70px;
+    --sidebar-width: 264px;
+    background: #f3f6fb;
+    font-family: var(--font-sans);
+}
+
+.fi-main {
+    max-width: none !important;
+    padding: 28px 32px 38px;
+}
+
+.fi-main-ctn {
+    background: #f3f6fb;
+}
+
+.fi-sidebar,
+.fi-sidebar.fi-sidebar-open {
+    width: var(--sidebar-width);
+    background: #0c1b38 !important;
+    color: #e8efff;
+}
+
+.fi-body:not(.fi-body-has-top-navigation):not(.fi-body-has-sidebar-collapsible-on-desktop):not(.fi-body-has-sidebar-fully-collapsible-on-desktop) .fi-sidebar:not(.fi-sidebar-open) {
+    width: var(--sidebar-width);
+}
+
+.fi-sidebar-header {
+    height: 94px;
+    justify-content: flex-start;
+    padding: 0 23px;
+    background: #0c1b38;
+}
+
+.fi-sidebar-header-logo-ctn {
+    flex: none;
+}
+
+.fi-logo {
+    max-width: none;
+}
+
+.kartabus-login-brand {
+    color: #142746;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.kartabus-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.kartabus-brand__mark {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border: 3px solid rgba(255, 255, 255, .86);
+    border-radius: 50%;
+    background: #3474d5;
+    color: white;
+}
+
+.kartabus-brand__mark svg {
+    width: 27px;
+    height: 27px;
+}
+
+.kartabus-brand__copy,
+.kartabus-topbar-user__copy {
+    display: flex;
+    flex-direction: column;
+}
+
+.kartabus-brand__copy strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.kartabus-brand__copy small {
+    margin-top: 2px;
+    color: #9aaccb;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .02em;
+}
+
+.fi-sidebar-nav {
+    gap: 0;
+    padding: 18px 15px 20px;
+    background: #0c1b38;
+}
+
+.fi-sidebar-nav-groups {
+    gap: 0;
+    margin: 0;
+}
+
+.fi-sidebar-group {
+    gap: 8px;
+}
+
+.fi-sidebar-group-label {
+    padding: 0 12px;
+    color: #8798b8 !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.fi-sidebar-group-items {
+    gap: 5px;
+}
+
+.fi-sidebar-item-btn {
+    min-height: 44px;
+    gap: 12px;
+    border-radius: 10px;
+    padding: 0 12px;
+    color: #c2cde0 !important;
+    transition: background-color .18s ease, color .18s ease;
+}
+
+.fi-sidebar-item-btn:hover,
+.fi-sidebar-item-btn:focus-visible {
+    background: rgba(255, 255, 255, .07) !important;
+    color: #fff !important;
+}
+
+.fi-sidebar-item-btn > .fi-icon {
+    color: #92a4c4 !important;
+}
+
+.fi-sidebar-item-label {
+    color: inherit !important;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: #3474d5 !important;
+    box-shadow: 0 7px 18px rgba(27, 86, 180, .27);
+    color: #fff !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon {
+    color: #fff !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: #fff !important;
+    font-weight: 650;
+}
+
+.kartabus-sidebar-note {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: auto 3px 0;
+    padding: 15px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, .11);
+    color: #eef4ff;
+}
+
+.kartabus-sidebar-note__mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(52, 116, 213, .22);
+    color: #a9c9ff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.kartabus-sidebar-note > span:last-child {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.kartabus-sidebar-note strong {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.kartabus-sidebar-note small {
+    margin-top: 3px;
+    color: #91a1bd;
+    font-size: 10px;
+}
+
+.fi-topbar-ctn {
+    z-index: 25;
+}
+
+.fi-topbar {
+    min-height: var(--topbar-height);
+    gap: 12px;
+    border: 0;
+    background: #fff;
+    padding: 0 28px;
+    box-shadow: 0 1px 3px rgba(25, 45, 80, .05);
+}
+
+.fi-topbar-start {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    margin: 0;
+}
+
+.fi-topbar-start > a,
+.fi-topbar-start > .fi-logo {
+    display: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-breadcrumbs {
+    display: none;
+}
+
+.fi-page[class*='fi-resource-'] .fi-section {
+    border: 1px solid #e4ebf4;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(27, 49, 82, .04);
+}
+
+.fi-page[class*='fi-resource-'] .fi-section-header-heading {
+    color: #1b2c49;
+    font-weight: 700;
+}
+
+.fi-page[class*='fi-resource-'] .fi-infolist {
+    border: 1px solid #e4ebf4;
+    border-radius: 15px;
+    background: #fff;
+    padding: 22px;
+    box-shadow: 0 5px 18px rgba(27, 49, 82, .04);
+}
+
+.fi-topbar-open-sidebar-btn,
+.fi-topbar-close-sidebar-btn {
+    margin-inline-end: 0 !important;
+}
+
+.kartabus-topbar-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-left: 8px;
+    color: #91a0b7;
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.kartabus-topbar-breadcrumb strong {
+    color: #253653;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.kartabus-topbar-breadcrumb__separator {
+    color: #c4ccda;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.fi-topbar-end {
+    gap: 15px;
+}
+
+.fi-global-search {
+    width: min(280px, 24vw);
+}
+
+.kartabus-topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 4px;
+    white-space: nowrap;
+}
+
+.kartabus-topbar-user__copy strong {
+    color: #253653;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.kartabus-topbar-user__copy small {
+    margin-top: 2px;
+    color: #8a98ad;
+    font-size: 10px;
+}
+
+.fi-topbar-end > .fi-user-menu {
+    margin-left: -10px;
+}
+
+.fi-page.kartabus-dashboard-page .fi-header {
+    display: none;
+}
+
+.fi-page.kartabus-dashboard-page,
+.fi-page.kartabus-dashboard-page .fi-page-main,
+.fi-page.kartabus-dashboard-page .fi-page-content {
+    width: 100%;
+    max-width: none;
+}
+
+.fi-page.kartabus-dashboard-page .fi-page-main {
+    padding-top: 0;
+}
+
+.kartabus-dashboard {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 22px;
+    color: #172844;
+}
+
+.kartabus-welcome {
+    position: relative;
+    display: flex;
+    min-height: 190px;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(112deg, #10274e 0%, #174e90 52%, #31a8d5 100%);
+    padding: 30px 38px;
+    color: #fff;
+    box-shadow: 0 12px 28px rgba(34, 91, 156, .16);
+}
+
+.kartabus-welcome__content {
+    position: relative;
+    z-index: 2;
+    max-width: 690px;
+}
+
+.kartabus-welcome__date {
+    margin: 0 0 13px;
+    color: rgba(232, 244, 255, .85);
+    font-size: 12px;
+    font-weight: 550;
+    letter-spacing: .02em;
+}
+
+.kartabus-welcome h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(26px, 2vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+}
+
+.kartabus-welcome__content > p:last-child {
+    margin: 10px 0 0;
+    color: rgba(238, 247, 255, .88);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.kartabus-welcome__art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 43%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.kartabus-welcome__orb {
+    position: absolute;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 50%;
+}
+
+.kartabus-welcome__orb--one {
+    width: 260px;
+    height: 260px;
+    top: -116px;
+    right: 68px;
+    background: rgba(255, 255, 255, .05);
+}
+
+.kartabus-welcome__orb--two {
+    width: 360px;
+    height: 360px;
+    top: -27px;
+    right: -55px;
+    background: rgba(255, 255, 255, .035);
+}
+
+.kartabus-welcome__bus {
+    position: absolute;
+    display: grid;
+    width: 100px;
+    height: 100px;
+    top: 50%;
+    right: 100px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, .12);
+    color: rgba(255, 255, 255, .9);
+    transform: translateY(-50%) rotate(5deg);
+    backdrop-filter: blur(5px);
+}
+
+.kartabus-welcome__bus svg {
+    width: 58px;
+    height: 58px;
+}
+
+.kartabus-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.kartabus-stat-card {
+    min-width: 0;
+    min-height: 148px;
+    border: 1px solid #e7edf5;
+    border-radius: 14px;
+    background: #fff;
+    padding: 18px 18px 16px;
+    box-shadow: 0 3px 12px rgba(32, 54, 91, .035);
+    transition: transform 210ms cubic-bezier(.2, .75, .25, 1), box-shadow 210ms ease, border-color 210ms ease;
+    animation: kartabus-fade-up 380ms ease-out both;
+}
+
+.kartabus-stat-card:nth-child(2) {
+    animation-delay: 35ms;
+}
+
+.kartabus-stat-card:nth-child(3) {
+    animation-delay: 70ms;
+}
+
+.kartabus-stat-card:nth-child(4) {
+    animation-delay: 105ms;
+}
+
+.kartabus-stat-card:nth-child(5) {
+    animation-delay: 140ms;
+}
+
+.kartabus-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #d7e4f6;
+    box-shadow: 0 12px 26px rgba(32, 68, 122, .11);
+}
+
+.kartabus-stat-card__top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.kartabus-stat-card__icon {
+    display: grid;
+    width: 37px;
+    height: 37px;
+    place-items: center;
+    border-radius: 12px;
+}
+
+.kartabus-stat-card__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.kartabus-stat-card__icon--blue {
+    background: #eaf2ff;
+    color: #3474d5;
+}
+
+.kartabus-stat-card__icon--cyan {
+    background: #e7f8fb;
+    color: #16a0b7;
+}
+
+.kartabus-stat-card__icon--yellow {
+    background: #fff6dc;
+    color: #d49b15;
+}
+
+.kartabus-stat-card__icon--green {
+    background: #e8f7ef;
+    color: #20a467;
+}
+
+.kartabus-stat-card__icon--red {
+    background: #fff0ef;
+    color: #e16a61;
+}
+
+.kartabus-stat-card__label {
+    margin: -38px 44px 9px 0;
+    overflow: hidden;
+    color: #75839a;
+    font-size: 12px;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kartabus-stat-card__value {
+    margin: 0;
+    color: #142746;
+    font-size: clamp(25px, 2vw, 32px);
+    font-weight: 750;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+}
+
+.kartabus-stat-card__detail {
+    margin: 8px 0 0;
+    color: #8491a5;
+    font-size: 11px;
+}
+
+.kartabus-chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.kartabus-chart-card,
+.kartabus-panel {
+    min-width: 0;
+    border: 1px solid #e7edf5;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(32, 54, 91, .035);
+}
+
+.kartabus-chart-card {
+    min-height: 345px;
+    padding: 0 18px 12px;
+}
+
+.kartabus-chart-card .fi-wi-chart,
+.kartabus-chart-card .fi-section {
+    height: 100%;
+}
+
+.kartabus-chart-card .fi-section {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.kartabus-chart-card .fi-section-header {
+    min-height: 74px;
+    border-bottom: 1px solid #edf1f7;
+    padding: 17px 0 14px;
+}
+
+.kartabus-chart-card .fi-section-header-heading {
+    color: #1b2c49;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.kartabus-chart-card .fi-section-header-description {
+    margin-top: 4px;
+    color: #8996a9;
+    font-size: 11px;
+}
+
+.kartabus-chart-card .fi-section-content {
+    padding: 14px 0 0;
+}
+
+.kartabus-chart-card .fi-wi-chart-canvas-ctn {
+    height: 235px;
+}
+
+.kartabus-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(290px, .9fr);
+    gap: 18px;
+}
+
+.kartabus-panel {
+    overflow: hidden;
+    padding: 20px;
+}
+
+.kartabus-panel__header {
+    display: flex;
+    min-height: 45px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.kartabus-panel__header h2 {
+    margin: 0;
+    color: #1b2c49;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.kartabus-panel__header p {
+    margin: 5px 0 0;
+    color: #8996a9;
+    font-size: 11px;
+}
+
+.kartabus-panel__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    padding-top: 3px;
+    color: #3474d5;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.kartabus-panel__link:hover {
+    color: #245cb0;
+}
+
+.kartabus-table-wrap {
+    overflow-x: auto;
+}
+
+.kartabus-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.kartabus-table th {
+    border-bottom: 1px solid #edf1f7;
+    padding: 10px 9px;
+    color: #8b97a9;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.kartabus-table td {
+    border-bottom: 1px solid #f0f3f8;
+    padding: 13px 9px;
+    color: #53627a;
+    font-size: 11px;
+}
+
+.kartabus-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.kartabus-table__bus {
+    color: #263955;
+    font-weight: 650;
+}
+
+.kartabus-table__arrow {
+    padding: 0 3px;
+    color: #8da3c4;
+}
+
+.kartabus-table td small {
+    display: block;
+    margin-top: 3px;
+    color: #93a0b2;
+    font-size: 10px;
+}
+
+.kartabus-status {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 99px;
+    background: #e9f8ef;
+    padding: 5px 9px;
+    color: #218651;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.kartabus-panel__activity-icon,
+.kartabus-route-card__icon,
+.kartabus-empty__icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 11px;
+    background: #edf4ff;
+    color: #3474d5;
+}
+
+.kartabus-panel__activity-icon svg,
+.kartabus-route-card__icon svg,
+.kartabus-empty__icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.kartabus-empty {
+    display: flex;
+    min-height: 176px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.kartabus-empty__icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    border-radius: 14px;
+    background: #f0f5fc;
+    color: #8ba1c4;
+}
+
+.kartabus-empty__icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.kartabus-empty p {
+    margin: 13px 0 0;
+    color: #53627a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kartabus-empty small {
+    max-width: 270px;
+    margin-top: 6px;
+    color: #97a2b3;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.kartabus-empty--activity {
+    min-height: 180px;
+}
+
+.kartabus-routes {
+    padding-bottom: 22px;
+}
+
+.kartabus-route-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.kartabus-route-card {
+    position: relative;
+    min-width: 0;
+    border: 1px solid #e9eef6;
+    border-radius: 12px;
+    background: #fbfcfe;
+    padding: 15px;
+    transition: transform 190ms ease, border-color 190ms ease, box-shadow 190ms ease;
+}
+
+.kartabus-route-card:hover {
+    transform: translateY(-2px);
+    border-color: #d7e4f6;
+    box-shadow: 0 8px 18px rgba(32, 68, 122, .08);
+}
+
+.kartabus-route-card__icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    border-radius: 10px;
+}
+
+.kartabus-route-card__icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.kartabus-route-card__cities {
+    margin: 12px 0 0;
+    color: #253854;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.kartabus-route-card__cities span {
+    padding: 0 3px;
+    color: #8da3c4;
+}
+
+.kartabus-route-card__fare {
+    margin: 7px 0 0;
+    color: #3474d5;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.kartabus-route-card__next {
+    margin: 6px 0 0;
+    color: #8996a9;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.fi-sidebar {
+    transition: width 220ms ease, transform 220ms ease, opacity 180ms ease;
+}
+
+.fi-sidebar-nav,
+.fi-sidebar-header-logo-ctn,
+.kartabus-sidebar-note {
+    transition: opacity 180ms ease;
+}
+
+.fi-sidebar-item-btn,
+.fi-topbar-item-btn,
+.fi-user-menu-trigger,
+.fi-dropdown-list-item,
+.fi-select-input-option {
+    transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.fi-sidebar-item-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
+    position: absolute;
+    inset: 9px auto 9px 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: #fff;
+    content: '';
+    opacity: .9;
+    transform: scaleY(.65);
+    transition: transform 180ms ease;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover::before {
+    transform: scaleY(1);
+}
+
+.fi-btn,
+.fi-icon-btn,
+.fi-select-input-btn,
+.fi-dropdown-list-item,
+.fi-user-menu-trigger,
+button {
+    transition: color 170ms ease, background-color 170ms ease, border-color 170ms ease, box-shadow 170ms ease, opacity 170ms ease, transform 150ms ease;
+}
+
+.fi-btn:not(.fi-disabled):not([disabled]):not(.fi-processing):hover,
+.fi-icon-btn:not(.fi-disabled):not([disabled]):hover,
+.fi-select-input-btn:not(:disabled):hover,
+.fi-dropdown-list-item:not(:disabled):hover,
+.fi-user-menu-trigger:hover,
+button:not(:disabled):not([aria-disabled='true']):not(.fi-processing):hover {
+    transform: translateY(-1px);
+}
+
+.fi-btn:not(.fi-disabled):not([disabled]):not(.fi-processing):active,
+.fi-icon-btn:not(.fi-disabled):not([disabled]):active,
+.fi-select-input-btn:not(:disabled):active,
+.fi-dropdown-list-item:not(:disabled):active,
+.fi-user-menu-trigger:active,
+button:not(:disabled):not([aria-disabled='true']):not(.fi-processing):active {
+    transform: scale(.98);
+    transition-duration: 80ms;
+}
+
+.fi-btn.fi-processing,
+.fi-btn.fi-disabled,
+.fi-btn[disabled],
+.fi-icon-btn.fi-disabled,
+.fi-icon-btn[disabled],
+button:disabled,
+button[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: .58;
+    transform: none;
+    box-shadow: none;
+}
+
+.fi-btn.fi-disabled:not([x-tooltip]),
+.fi-btn[disabled]:not([x-tooltip]),
+.fi-icon-btn.fi-disabled:not([x-tooltip]),
+.fi-icon-btn[disabled]:not([x-tooltip]),
+button:disabled:not([x-tooltip]),
+button[aria-disabled='true']:not([x-tooltip]) {
+    pointer-events: none;
+}
+
+.fi-btn.fi-processing {
+    cursor: wait;
+}
+
+.fi-input-wrp,
+.fi-input,
+.fi-select-input,
+.fi-select-input-btn,
+.fi-checkbox-input,
+.fi-radio-input {
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.fi-input-wrp:focus-within:not(.fi-disabled) {
+    box-shadow: 0 0 0 3px rgba(52, 116, 213, .13);
+}
+
+.fi-input:focus-visible,
+.fi-select-input:focus-visible,
+.fi-select-input-btn:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid rgba(52, 116, 213, .55);
+    outline-offset: 1px;
+}
+
+.fi-fo-field-wrp-error-message,
+.fi-fo-field-wrp-error-list {
+    animation: kartabus-fade-up 180ms ease-out both;
+}
+
+.fi-dropdown-panel {
+    transform-origin: top center;
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(.2, .75, .25, 1), box-shadow 160ms ease;
+}
+
+.fi-dropdown-panel.fi-opacity-0 {
+    transform: scale(.98) translateY(-3px);
+}
+
+.fi-select-input-option {
+    cursor: pointer;
+}
+
+.fi-select-input-option:hover,
+.fi-select-input-option[aria-selected='true'] {
+    background-color: #edf4ff;
+    color: #245cb0;
+}
+
+.fi-modal-window-ctn > .fi-modal-window {
+    transition-duration: 200ms !important;
+    transition-timing-function: cubic-bezier(.2, .75, .25, 1) !important;
+}
+
+.fi-modal-close-overlay {
+    transition-duration: 200ms !important;
+}
+
+.fi-main-ctn > .fi-main {
+    animation: kartabus-page-enter 210ms ease-out both;
+}
+
+.kartabus-panel__link {
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.kartabus-panel__link:hover {
+    transform: translateX(2px);
+}
+
+.kartabus-panel__link:active {
+    transform: scale(.98);
+}
+
+@keyframes kartabus-page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kartabus-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1280px) {
+    .kartabus-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kartabus-route-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kartabus-welcome__bus {
+        right: 50px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .fi-main {
+        padding: 22px 22px 30px;
+    }
+
+    .fi-sidebar,
+    .fi-sidebar.fi-sidebar-open {
+        z-index: 40;
+    }
+
+    .kartabus-chart-grid,
+    .kartabus-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kartabus-chart-card {
+        min-height: 330px;
+    }
+}
+
+@media (max-width: 640px) {
+    .fi-body {
+        --topbar-height: 60px;
+    }
+
+    .fi-topbar {
+        gap: 8px;
+        padding: 0 14px;
+    }
+
+    .kartabus-topbar-breadcrumb {
+        gap: 7px;
+        margin-left: 0;
+        font-size: 10px;
+    }
+
+    .kartabus-topbar-breadcrumb strong {
+        font-size: 11px;
+    }
+
+    .kartabus-topbar-user {
+        display: none;
+    }
+
+    .fi-global-search {
+        width: auto;
+    }
+
+    .fi-global-search .fi-input-wrp {
+        width: 36px;
+        padding-inline: 8px;
+    }
+
+    .fi-main {
+        padding: 15px 14px 24px;
+    }
+
+    .kartabus-dashboard {
+        gap: 15px;
+    }
+
+    .kartabus-welcome {
+        min-height: 175px;
+        border-radius: 15px;
+        padding: 23px 20px;
+    }
+
+    .kartabus-welcome__date {
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+
+    .kartabus-welcome h1 {
+        max-width: 240px;
+        font-size: 25px;
+    }
+
+    .kartabus-welcome__content > p:last-child {
+        max-width: 280px;
+        font-size: 11px;
+    }
+
+    .kartabus-welcome__art {
+        width: 48%;
+        opacity: .48;
+    }
+
+    .kartabus-welcome__bus {
+        width: 64px;
+        height: 64px;
+        right: 8px;
+        border-radius: 20px;
+    }
+
+    .kartabus-welcome__bus svg {
+        width: 42px;
+        height: 42px;
+    }
+
+    .kartabus-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kartabus-stat-card {
+        min-height: 132px;
+        border-radius: 12px;
+        padding: 14px;
+    }
+
+    .kartabus-stat-card__icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .kartabus-stat-card__icon svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .kartabus-stat-card__label {
+        margin-top: -33px;
+        font-size: 10px;
+    }
+
+    .kartabus-stat-card__value {
+        font-size: 25px;
+    }
+
+    .kartabus-stat-card__detail {
+        font-size: 9px;
+    }
+
+    .kartabus-chart-grid {
+        gap: 14px;
+    }
+
+    .kartabus-chart-card {
+        min-height: 300px;
+        padding: 0 13px 10px;
+    }
+
+    .kartabus-chart-card .fi-wi-chart-canvas-ctn {
+        height: 200px;
+    }
+
+    .kartabus-panel {
+        border-radius: 13px;
+        padding: 15px 12px;
+    }
+
+    .kartabus-panel__header h2 {
+        font-size: 13px;
+    }
+
+    .kartabus-table {
+        min-width: 570px;
+    }
+
+    .kartabus-route-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fi-page.fi-resource-list-records-page {
+    width: 100%;
+    max-width: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-page-content {
+    width: 100%;
+    max-width: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-header {
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-header h1 {
+    color: #172844;
+    font-size: clamp(28px, 2vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.fi-page.fi-resource-list-records-page .fi-header p {
+    margin-top: 6px;
+    color: #718098;
+    font-size: 14px;
+}
+
+@media print {
+    .fi-sidebar,
+    .fi-topbar-ctn,
+    .fi-page-header,
+    .fi-breadcrumbs,
+    .kartabus-report-controls,
+    .kartabus-report-export {
+        display: none !important;
+    }
+
+    .fi-main {
+        padding: 0 !important;
+    }
+
+    .fi-main-ctn,
+    .fi-body {
+        background: #fff !important;
+    }
+
+    .kartabus-report-summary article,
+    .kartabus-report-table {
+        border-color: #d7dce5 !important;
+        box-shadow: none !important;
+    }
+}
+
+.fi-page.fi-resource-list-records-page .fi-header-actions-ctn .fi-btn {
+    min-height: 44px;
+    border-radius: 12px;
+    padding-inline: 18px;
+    font-weight: 650;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-ctn {
+    overflow: hidden;
+    border: 1px solid #e4ebf4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(27, 49, 82, .045);
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-ctn {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-toolbar {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-toolbar > .fi-ta-actions {
+    display: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-toolbar > div:last-child,
+.fi-page.fi-resource-list-records-page .fi-ta-search-field {
+    width: 100%;
+    max-width: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-search-field .fi-fo-field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-search-field .fi-input-wrp {
+    min-height: 44px;
+    border: 1px solid #dfe7f1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-search-field input {
+    color: #273955;
+    font-size: 13px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-search-field input::placeholder {
+    color: #96a2b3;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters-above-content-ctn {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters-header {
+    display: contents;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters-heading {
+    display: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters-header > div {
+    order: 2;
+    flex: 0 0 auto;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-sc {
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-grid-col {
+    width: 156px;
+    min-width: 0;
+    flex: 0 0 156px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-fo-field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-fo-field-wrp {
+    margin: 0;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-input-wrp,
+.fi-page.fi-resource-list-records-page .fi-ta-filters .fi-select-input-btn {
+    min-height: 44px;
+    border: 1px solid #dfe7f1;
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: none;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table {
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-cell {
+    border-bottom: 1px solid #dce8f5;
+    background: #edf5ff;
+    padding: 13px 16px;
+    color: #536782;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-header-cell-sort-btn {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody td {
+    border-bottom: 1px solid #edf1f6;
+    padding: 14px 16px;
+    color: #58677e;
+    font-size: 13px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody tr {
+    transition: background-color 180ms ease;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody tr:hover {
+    background: #f7faff;
+}
+
+.fi-page.fi-resource-buses .fi-ta-cell-nama_bus a,
+.fi-page.fi-resource-cities .fi-ta-cell-nama_kota a,
+.fi-page.fi-resource-routes .fi-ta-cell-nama_rute a {
+    color: #243653;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.fi-page.fi-resource-buses .fi-ta-cell-nomor_polisi .fi-badge,
+.fi-page.fi-resource-bus-seats .fi-ta-cell-nomor_kursi .fi-badge {
+    border: 1px solid #e3ebf5;
+    border-radius: 8px;
+    background: #f4f7fb;
+    color: #526782;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody td:last-child .fi-ac {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody td:last-child .fi-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #617695;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody td:last-child .fi-icon-btn:hover {
+    background: #edf4ff;
+    color: #3474d5;
+}
+
+.fi-page.fi-resource-list-records-page .fi-ta-table tbody td:last-child .fi-icon-btn.fi-color-danger {
+    color: #d65151;
+}
+
+.fi-page.fi-resource-list-records-page [aria-label='Pagination navigation'] {
+    border-top: 1px solid #edf1f6;
+    background: #fff;
+    padding: 14px 20px;
+}
+
+.kartabus-admin-modal {
+    overflow: hidden;
+    border: 1px solid #e4ebf4;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(12, 27, 56, .22);
+}
+
+.kartabus-admin-modal .fi-modal-header {
+    padding: 22px 24px 10px;
+}
+
+.kartabus-admin-modal .fi-modal-header h2 {
+    color: #172844;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.kartabus-admin-modal .fi-modal-content {
+    padding: 12px 24px 20px;
+}
+
+.kartabus-admin-modal .fi-modal-footer {
+    border-top: 1px solid #edf1f6;
+    padding: 14px 24px 20px;
+}
+
+.kartabus-admin-modal .fi-modal-footer-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+
+.kartabus-admin-modal .fi-section {
+    overflow: hidden;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    background: #f9fbfe;
+}
+
+.kartabus-admin-modal .fi-section-header {
+    padding: 12px 14px;
+}
+
+@media (max-width: 1023px) {
+    .fi-page.fi-resource-list-records-page .fi-ta-header-ctn {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-header-toolbar,
+    .fi-page.fi-resource-list-records-page .fi-ta-filters-above-content-ctn {
+        grid-column: 1;
+        justify-self: stretch;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-header-toolbar {
+        grid-row: 1;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-filters-above-content-ctn {
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .fi-page.fi-resource-list-records-page .fi-header {
+        flex-direction: column;
+        align-items: stretch;
+        margin-bottom: 16px;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-header-actions-ctn,
+    .fi-page.fi-resource-list-records-page .fi-header-actions-ctn .fi-btn {
+        width: 100%;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-header-ctn {
+        padding: 14px;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-filters {
+        align-items: stretch;
+        flex-wrap: wrap;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-filters .fi-sc {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-filters .fi-grid-col {
+        width: calc(50% - 5px);
+        flex: 1 1 calc(50% - 5px);
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-filters-header > div {
+        margin-left: auto;
+    }
+
+    .fi-page.fi-resource-list-records-page .fi-ta-table {
+        min-width: 720px;
+    }
+
+    .fi-page.fi-resource-list-records-page [aria-label='Pagination navigation'] {
+        padding: 12px 14px;
+    }
+
+    .kartabus-admin-modal {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+    }
+
+    .kartabus-admin-modal .fi-modal-header,
+    .kartabus-admin-modal .fi-modal-content,
+    .kartabus-admin-modal .fi-modal-footer {
+        padding-inline: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+}
