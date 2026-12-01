@@ -110,13 +110,13 @@
                                 @endforeach
                             </div>
                         </div>
+                    @elseif ($selectedBus && ! $selectedSchedule)
+                        <div class="rounded-lg border border-dashed border-gray-300 px-4 py-8 text-center text-sm text-gray-500 dark:border-white/15 dark:text-gray-400">
+                            Belum ada jadwal keberangkatan untuk bus ini.
+                        </div>
                     @elseif ($selectedBus && $seatRows->isEmpty())
                         <div class="rounded-lg border border-dashed border-gray-300 px-4 py-8 text-center text-sm text-gray-500 dark:border-white/15 dark:text-gray-400">
                             Belum ada kursi yang tercatat untuk bus ini.
-                        </div>
-                    @elseif ($selectedBus)
-                        <div class="rounded-lg border border-dashed border-gray-300 px-4 py-8 text-center text-sm text-gray-500 dark:border-white/15 dark:text-gray-400">
-                            Belum ada jadwal keberangkatan untuk bus ini.
                         </div>
                     @else
                         <div class="rounded-lg border border-dashed border-gray-300 px-4 py-8 text-center text-sm text-gray-500 dark:border-white/15 dark:text-gray-400">

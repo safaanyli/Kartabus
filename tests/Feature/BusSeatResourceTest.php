@@ -3,11 +3,13 @@
 use App\Filament\Resources\BusSeats\Pages\CreateBusSeat;
 use App\Filament\Resources\BusSeats\Pages\EditBusSeat;
 use App\Filament\Resources\BusSeats\Pages\ListBusSeats;
+use App\Filament\Services\BookingStatusService;
 use App\Models\Booking;
 use App\Models\BookingDetail;
 use App\Models\Bus;
 use App\Models\BusSeat;
 use App\Models\City;
+use App\Models\Role;
 use App\Models\Route;
 use App\Models\Schedule;
 use App\Models\User;
@@ -140,10 +142,79 @@ test('changing the bus updates its schedule and seat plan', function () {
 
     Livewire::test(ListBusSeats::class)
         ->assertSet('selectedBusId', $firstBus->id_bus)
+        ->assertSee('Rute Bus A')
         ->set('selectedBusId', $secondBus->id_bus)
         ->assertSet('selectedScheduleId', $secondSchedule->id_schedule)
+        ->assertDontSee('Rute Bus A')
+        ->assertSee('Rute Bus B')
         ->assertSee('Bus B Denah')
         ->assertSeeHtml('aria-label="Kursi 2A: Tersedia"');
+});
+
+test('all forty bus seats are displayed in the selected schedule plan', function () {
+    $bus = createBusForSeatTest('Bus Empat Puluh Kursi');
+    $schedule = createScheduleForSeatPlanTest($bus, 'Rute Empat Puluh', '08:00:00');
+
+    foreach (range(1, 10) as $rowNumber) {
+        foreach (['A', 'B', 'C', 'D'] as $seatLetter) {
+            BusSeat::query()->create([
+                'id_bus' => $bus->id_bus,
+                'nomor_kursi' => $rowNumber.$seatLetter,
+                'tipe_kursi' => 'Ekonomi',
+                'status_aktif' => true,
+            ]);
+        }
+    }
+
+    $component = Livewire::test(ListBusSeats::class)
+        ->set('selectedBusId', $bus->id_bus)
+        ->set('selectedScheduleId', $schedule->id_schedule);
+
+    foreach (range(1, 10) as $rowNumber) {
+        foreach (['A', 'B', 'C', 'D'] as $seatLetter) {
+            $component->assertSeeHtml('aria-label="Kursi '.$rowNumber.$seatLetter.': Tersedia"');
+        }
+    }
+});
+
+test('a bus without schedules shows a clear empty state in the seat plan', function () {
+    $bus = createBusForSeatTest('Bus Tanpa Jadwal');
+    BusSeat::query()->create([
+        'id_bus' => $bus->id_bus,
+        'nomor_kursi' => '1A',
+        'tipe_kursi' => 'Ekonomi',
+        'status_aktif' => true,
+    ]);
+
+    Livewire::test(ListBusSeats::class)
+        ->assertSee('Belum ada jadwal untuk bus ini')
+        ->assertSee('Belum ada jadwal keberangkatan untuk bus ini.');
+});
+
+test('cancelling a booking makes its seat available in the selected schedule plan', function () {
+    $bus = createBusForSeatTest('Bus Pembatalan');
+    $schedule = createScheduleForSeatPlanTest($bus, 'Rute Pembatalan', '08:00:00');
+    $seat = BusSeat::query()->create([
+        'id_bus' => $bus->id_bus,
+        'nomor_kursi' => '1A',
+        'tipe_kursi' => 'Ekonomi',
+        'status_aktif' => true,
+    ]);
+    $booking = createSeatPlanBookingForTest($schedule, $seat, 'menunggu', 'SEAT-PLAN-CANCELLED');
+    $adminRole = Role::query()->create(['nama_role' => 'Admin']);
+    $admin = User::factory()->create(['id_role' => $adminRole->id_role]);
+
+    Livewire::test(ListBusSeats::class)
+        ->set('selectedBusId', $bus->id_bus)
+        ->set('selectedScheduleId', $schedule->id_schedule)
+        ->assertSeeHtml('aria-label="Kursi 1A: Sudah Dipesan"');
+
+    app(BookingStatusService::class)->cancel($booking, $admin);
+
+    Livewire::test(ListBusSeats::class)
+        ->set('selectedBusId', $bus->id_bus)
+        ->set('selectedScheduleId', $schedule->id_schedule)
+        ->assertSeeHtml('aria-label="Kursi 1A: Tersedia"');
 });
 
 test('seat search filters and reset still work after adding schedule availability', function () {
