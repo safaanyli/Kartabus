@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Routes\Schemas;
 
+use App\Models\City;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+use Illuminate\Validation\Rule;
 
 class RouteForm
 {
@@ -24,15 +26,28 @@ class RouteForm
 
                 Select::make('id_kota_tujuan')
                     ->label('Kota Tujuan')
-                    ->relationship(
-                        name: 'destinationCity',
-                        titleAttribute: 'nama_kota',
-                        modifyQueryUsing: fn (Builder $query) => $query->where('provinsi', 'Jawa Tengah')
-                            ->where('nama_kota', '!=', 'Purwokerto'),
-                    )
+                    ->options(fn (): array => City::query()
+                        ->where('provinsi', 'Jawa Tengah')
+                        ->where('nama_kota', '!=', 'Purwokerto')
+                        ->orderBy('nama_kota')
+                        ->pluck('nama_kota', 'id_city')
+                        ->all())
                     ->searchable()
-                    ->preload()
                     ->required()
+                    ->rules(function (): array {
+                        $originCityId = City::query()
+                            ->where('nama_kota', 'Purwokerto')
+                            ->orderBy('id_city')
+                            ->value('id_city');
+
+                        return [
+                            Rule::exists('cities', 'id_city')
+                                ->where(fn (QueryBuilder $query): QueryBuilder => $query
+                                    ->where('provinsi', 'Jawa Tengah')
+                                    ->where('nama_kota', '!=', 'Purwokerto')),
+                            ...($originCityId === null ? [] : [Rule::notIn([$originCityId])]),
+                        ];
+                    })
                     ->native(false)
                     ->helperText('Pilih kota tujuan di Jawa Tengah.')
                     ->noOptionsMessage('Belum ada kota tujuan di Jawa Tengah.'),
