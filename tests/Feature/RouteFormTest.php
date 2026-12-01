@@ -43,7 +43,39 @@ test('route creation ignores a tampered origin and keeps destination selectable'
     $route = Route::query()->firstOrFail();
 
     expect($route->id_kota_asal)->toBe($origin->id_city)
-        ->and($route->id_kota_tujuan)->toBe($destination->id_city);
+        ->and($route->id_kota_tujuan)->toBe($destination->id_city)
+        ->and($route->nama_rute)->toBe('Purwokerto - Kota Tujuan')
+        ->and($route->status_rute)->toBe('aktif');
+});
+
+test('route creation rejects Purwokerto as the destination', function () {
+    $origin = createRouteFormTestCity('Purwokerto');
+
+    Livewire::test(CreateRoute::class)
+        ->fillForm([
+            'id_kota_tujuan' => $origin->id_city,
+            'nama_rute' => 'Purwokerto - Purwokerto',
+            'status_rute' => 'aktif',
+        ])
+        ->call('create')
+        ->assertHasFormErrors(['id_kota_tujuan']);
+
+    expect(Route::query()->count())->toBe(0);
+});
+
+test('route creation rejects a destination city that does not exist', function () {
+    createRouteFormTestCity('Purwokerto');
+
+    Livewire::test(CreateRoute::class)
+        ->fillForm([
+            'id_kota_tujuan' => 999999,
+            'nama_rute' => 'Purwokerto - Kota Tidak Ada',
+            'status_rute' => 'aktif',
+        ])
+        ->call('create')
+        ->assertHasFormErrors(['id_kota_tujuan']);
+
+    expect(Route::query()->count())->toBe(0);
 });
 
 test('route editing always restores Purwokerto as the origin', function () {
