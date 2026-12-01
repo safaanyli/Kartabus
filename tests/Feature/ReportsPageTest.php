@@ -52,7 +52,7 @@ function createReportTestBooking(): array
         'status_jadwal' => 'aktif',
     ]);
     $booking = Booking::query()->create([
-        'id_user' => $passenger->id,
+        'id_user' => $passenger->getKey(),
         'id_schedule' => $schedule->id_schedule,
         'kode_booking' => 'REPORT-001',
         'tanggal_pemesanan' => '2030-01-01 10:00:00',

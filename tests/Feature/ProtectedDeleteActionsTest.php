@@ -74,14 +74,14 @@ function createProtectedDeleteTestGraph(): array
     $role = Role::query()->create(['nama_role' => 'Delete Test Passenger']);
 
     $user = User::query()->create([
-        'name' => 'Delete Test Passenger',
+        'nama' => 'Delete Test Passenger',
         'email' => 'delete-test-passenger@example.test',
-        'password' => 'password',
+        'password_hash' => 'password',
         'id_role' => $role->id_role,
     ]);
 
     $booking = Booking::query()->create([
-        'id_user' => $user->id,
+        'id_user' => $user->getKey(),
         'id_schedule' => $schedule->id_schedule,
         'kode_booking' => 'DELETE-TEST-BOOKING',
         'tanggal_pemesanan' => '2026-11-25 10:00:00',

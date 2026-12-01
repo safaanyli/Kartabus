@@ -14,20 +14,13 @@ class RouteForm
         return $schema
             ->columns(2)
             ->components([
-
-                Select::make('id_kota_asal')
+                TextInput::make('kota_asal_info')
                     ->label('Kota Asal')
-                    ->relationship(
-                        name: 'originCity',
-                        titleAttribute: 'nama_kota',
-                        modifyQueryUsing: fn (Builder $query) => $query->where('nama_kota', 'Purwokerto'),
-                    )
-                    ->searchable()
-                    ->preload()
-                    ->required()
-                    ->native(false)
-                    ->helperText('Semua perjalanan KARTABUS berangkat dari Purwokerto.')
-                    ->noOptionsMessage('Kota Purwokerto belum tersedia.'),
+                    ->default('Purwokerto')
+                    ->afterStateHydrated(fn (TextInput $component) => $component->state('Purwokerto'))
+                    ->readOnly()
+                    ->dehydrated(false)
+                    ->helperText('Semua perjalanan KARTABUS berangkat dari Purwokerto.'),
 
                 Select::make('id_kota_tujuan')
                     ->label('Kota Tujuan')

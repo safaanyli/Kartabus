@@ -55,7 +55,7 @@ class BookingResource extends Resource
                     ->badge()
                     ->color('gray')
                     ->columnSpanFull(),
-                TextEntry::make('user.name')
+                TextEntry::make('user.nama')
                     ->label('Nama Pengguna'),
                 TextEntry::make('user.email')
                     ->label('Email'),
@@ -125,7 +125,7 @@ class BookingResource extends Resource
                     ->sortable()
                     ->badge()
                     ->color('gray'),
-                TextColumn::make('user.name')
+                TextColumn::make('user.nama')
                     ->label('Pengguna')
                     ->searchable()
                     ->sortable(),
@@ -284,7 +284,7 @@ class BookingResource extends Resource
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()->with([
-            'user:id,name,email,no_hp',
+            'user:id_user,nama,email,no_hp',
             'schedule.bus:id_bus,nama_bus',
             'schedule.route:id_route,nama_rute,id_kota_asal,id_kota_tujuan',
             'schedule.route.originCity:id_city,nama_kota',

@@ -19,14 +19,14 @@ it('records safe before and after values for admin changes', function () {
     $this->actingAs($admin);
 
     $passenger->forceFill([
-        'name' => 'Nama Baru',
-        'password' => 'audit-secret',
+        'nama' => 'Nama Baru',
+        'password_hash' => 'audit-secret',
         'status_aktif' => false,
     ])->save();
 
     $activity = AdminActivity::query()
         ->where('subject_type', 'User')
-        ->where('subject_id', $passenger->id)
+        ->where('subject_id', $passenger->getKey())
         ->where('action', 'updated')
         ->firstOrFail();
 
@@ -34,6 +34,7 @@ it('records safe before and after values for admin changes', function () {
         'before' => ['status_aktif' => true],
         'after' => ['status_aktif' => false],
     ])
+        ->and($activity->actor->is($admin))->toBeTrue()
         ->and(json_encode($activity->changes))
         ->not->toContain('password')
         ->not->toContain('audit-secret')

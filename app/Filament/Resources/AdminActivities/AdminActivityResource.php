@@ -48,7 +48,7 @@ class AdminActivityResource extends Resource
                 TextEntry::make('created_at')
                     ->label('Waktu')
                     ->dateTime('d M Y, H:i:s'),
-                TextEntry::make('actor.name')
+                TextEntry::make('actor.nama')
                     ->label('Admin')
                     ->placeholder('Akun admin tidak tersedia'),
                 TextEntry::make('action')
@@ -86,7 +86,7 @@ class AdminActivityResource extends Resource
                     ->label('Waktu')
                     ->dateTime('d M Y, H:i')
                     ->sortable(),
-                TextColumn::make('actor.name')
+                TextColumn::make('actor.nama')
                     ->label('Admin')
                     ->placeholder('Akun admin tidak tersedia')
                     ->searchable(),

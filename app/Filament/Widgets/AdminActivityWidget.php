@@ -15,7 +15,7 @@ class AdminActivityWidget extends Widget
     {
         return [
             'activities' => AdminActivity::query()
-                ->with('actor:id,name')
+                ->with('actor:id_user,nama')
                 ->latest('created_at')
                 ->limit(5)
                 ->get(),

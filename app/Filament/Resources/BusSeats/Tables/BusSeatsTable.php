@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\BusSeats\Tables;
 
 use App\Filament\Resources\Actions\ProtectedDeleteAction;
+use App\Filament\Resources\BusSeats\Pages\ListBusSeats;
 use App\Models\Bus;
 use App\Models\BusSeat;
 use Filament\Actions\Action;
@@ -39,11 +40,27 @@ class BusSeatsTable
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('status_aktif')
-                    ->label('Status')
+                    ->label('Status Operasional')
                     ->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Tidak Aktif')
                     ->badge()
                     ->color(fn (bool $state): string => $state ? 'success' : 'gray')
                     ->sortable(),
+                TextColumn::make('is_booked_for_selected_schedule')
+                    ->label('Ketersediaan Jadwal')
+                    ->state(fn (BusSeat $record, ListBusSeats $livewire): string => match (true) {
+                        $record->id_bus !== $livewire->selectedBusId => '—',
+                        ! $record->status_aktif => 'Tidak Aktif',
+                        (bool) $record->is_booked_for_selected_schedule => 'Sudah Dipesan',
+                        default => 'Tersedia',
+                    })
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'Tersedia' => 'primary',
+                        'Sudah Dipesan' => 'danger',
+                        'Tidak Aktif' => 'gray',
+                        default => 'gray',
+                    })
+                    ->visible(fn (ListBusSeats $livewire): bool => filled($livewire->selectedScheduleId)),
             ])
             ->recordActions([
                 ViewAction::make()

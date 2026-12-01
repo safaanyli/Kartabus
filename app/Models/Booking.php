@@ -36,7 +36,7 @@ class Booking extends Model
     // Relasi: pemesanan dimiliki oleh satu pengguna
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'id_user', 'id');
+        return $this->belongsTo(User::class, 'id_user', 'id_user');
     }
 
     // Relasi: pemesanan menggunakan satu jadwal

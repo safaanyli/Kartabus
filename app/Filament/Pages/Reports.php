@@ -120,7 +120,7 @@ class Reports extends Page
         return [
             'bookings' => (clone $query)
                 ->with([
-                    'user:id,name',
+                    'user:id_user,nama',
                     'schedule.bus:id_bus,nama_bus',
                     'schedule.route:id_route,nama_rute',
                 ])

@@ -24,7 +24,7 @@ it('lets an admin change a passenger status and records only the status change',
     $this->actingAs($admin);
 
     $newStatus = app(UserAdministrationService::class)->toggleStatus($passenger, $admin);
-    $activity = AdminActivity::query()->where('subject_type', 'User')->where('subject_id', $passenger->id)->firstOrFail();
+    $activity = AdminActivity::query()->where('subject_type', 'User')->where('subject_id', $passenger->getKey())->firstOrFail();
 
     expect($newStatus)->toBeFalse()
         ->and($passenger->fresh()->status_aktif)->toBeFalse()
@@ -50,7 +50,7 @@ it('lists real users and resets combined search and status filters', function ()
     $passengerRole = Role::query()->create(['nama_role' => 'Penumpang']);
     $admin = User::factory()->create(['id_role' => $adminRole->id_role]);
     $passenger = User::factory()->create([
-        'name' => 'Penumpang Contoh',
+        'nama' => 'Penumpang Contoh',
         'email' => 'passenger@example.test',
         'id_role' => $passengerRole->id_role,
         'status_aktif' => false,
@@ -59,7 +59,7 @@ it('lists real users and resets combined search and status filters', function ()
     $this->actingAs($admin);
 
     $table = Livewire::test(ManageUsers::class)
-        ->assertTableColumnExists('name')
+        ->assertTableColumnExists('nama')
         ->assertTableColumnExists('role.nama_role')
         ->assertCanSeeTableRecords([$admin, $passenger])
         ->assertTableActionDisabled('toggleStatus', $admin)

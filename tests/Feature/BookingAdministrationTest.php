@@ -67,7 +67,7 @@ function createBookingManagementGraph(): array
         'status_jadwal' => 'aktif',
     ]);
     $booking = Booking::query()->create([
-        'id_user' => $passenger->id,
+        'id_user' => $passenger->getKey(),
         'id_schedule' => $schedule->id_schedule,
         'kode_booking' => 'BOOKING-ADMIN-001',
         'tanggal_pemesanan' => now(),
@@ -100,6 +100,7 @@ it('confirms a pending booking only after the full payment and valid seat alloca
     app(BookingStatusService::class)->confirm($graph['booking'], $graph['admin']);
 
     expect($graph['booking']->fresh()->status_booking)->toBe('dikonfirmasi')
+        ->and($graph['booking']->user->is($graph['passenger']))->toBeTrue()
         ->and(BookingDetail::query()->whereKey($graph['detail']->id_detail)->exists())->toBeTrue()
         ->and(DB::table('booking_seat_reservations')
             ->where('id_schedule', $graph['schedule']->id_schedule)
@@ -132,7 +133,7 @@ it('does not confirm a seat already reserved by another non-cancelled booking', 
     $this->travelTo('2030-01-01 10:00:00');
     $graph = createBookingManagementGraph();
     $otherBooking = Booking::query()->create([
-        'id_user' => $graph['passenger']->id,
+        'id_user' => $graph['passenger']->getKey(),
         'id_schedule' => $graph['schedule']->id_schedule,
         'kode_booking' => 'BOOKING-ADMIN-002',
         'tanggal_pemesanan' => now(),
@@ -193,7 +194,7 @@ it('releases pending seat reservations when an unpaid booking is cancelled', fun
 it('enforces a unique reservation for each seat on a schedule', function () {
     $graph = createBookingManagementGraph();
     $otherBooking = Booking::query()->create([
-        'id_user' => $graph['passenger']->id,
+        'id_user' => $graph['passenger']->getKey(),
         'id_schedule' => $graph['schedule']->id_schedule,
         'kode_booking' => 'BOOKING-ADMIN-003',
         'tanggal_pemesanan' => now(),
@@ -217,7 +218,7 @@ it('enforces a unique reservation for each seat on a schedule', function () {
 it('searches, filters, and resets the booking table without changing records', function () {
     $graph = createBookingManagementGraph();
     $cancelledBooking = Booking::query()->create([
-        'id_user' => $graph['passenger']->id,
+        'id_user' => $graph['passenger']->getKey(),
         'id_schedule' => $graph['schedule']->id_schedule,
         'kode_booking' => 'BOOKING-ADMIN-CANCELLED',
         'tanggal_pemesanan' => now(),

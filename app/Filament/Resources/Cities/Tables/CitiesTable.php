@@ -9,9 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\Size;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Enums\FiltersResetActionPosition;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class CitiesTable
@@ -27,12 +25,6 @@ class CitiesTable
                     ->label('Nama Kota')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('jenis_wilayah')
-                    ->label('Jenis Wilayah')
-                    ->searchable()
-                    ->sortable()
-                    ->badge()
-                    ->color('info'),
                 TextColumn::make('provinsi')
                     ->label('Provinsi')
                     ->searchable()
@@ -76,18 +68,6 @@ class CitiesTable
                     ->modalWidth('lg')
                     ->extraModalWindowAttributes(['class' => 'kartabus-admin-modal']),
             ])
-            ->filters([
-                SelectFilter::make('jenis_wilayah')
-                    ->label('Jenis Wilayah')
-                    ->placeholder('Semua Jenis')
-                    ->options([
-                        'Kota' => 'Kota',
-                        'Kabupaten' => 'Kabupaten',
-                        'Kawasan Perkotaan' => 'Kawasan Perkotaan',
-                    ])
-                    ->native(false),
-            ], FiltersLayout::AboveContent)
-            ->filtersFormColumns(1)
             ->deferFilters(false)
             ->filtersResetAction(fn (Action $action): Action => $action
                 ->label('Reset')

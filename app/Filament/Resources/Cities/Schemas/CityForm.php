@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Cities\Schemas;
 
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -18,16 +17,6 @@ class CityForm
                     ->label('Nama Kota')
                     ->required()
                     ->maxLength(100),
-
-                Select::make('jenis_wilayah')
-                    ->label('Jenis Wilayah')
-                    ->options([
-                        'Kota' => 'Kota',
-                        'Kabupaten' => 'Kabupaten',
-                        'Kawasan Perkotaan' => 'Kawasan Perkotaan',
-                    ])
-                    ->required()
-                    ->native(false),
 
                 TextInput::make('provinsi')
                     ->label('Provinsi')

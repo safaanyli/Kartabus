@@ -13,8 +13,6 @@ class CityInfolist
             ->components([
                 TextEntry::make('nama_kota')
                     ->label('Nama Kota'),
-                TextEntry::make('jenis_wilayah')
-                    ->label('Jenis Wilayah'),
                 TextEntry::make('provinsi')
                     ->label('Provinsi'),
             ]);

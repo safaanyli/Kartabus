@@ -17,7 +17,7 @@ class ListCities extends ListRecords
 
     protected static ?string $breadcrumb = 'Data Kota';
 
-    protected ?string $subheading = 'Daftar kota yang dilayani rute bus.';
+    protected ?string $subheading = 'Penambahan kota dinonaktifkan sementara hingga kebijakan Jenis Wilayah disepakati.';
 
     protected function getHeaderActions(): array
     {
@@ -25,6 +25,9 @@ class ListCities extends ListRecords
             CreateAction::make()
                 ->label('Tambah Kota')
                 ->icon('heroicon-o-plus')
+                ->authorize(true)
+                ->disabled()
+                ->tooltip('Penambahan kota sementara dinonaktifkan sampai kebijakan Jenis Wilayah disepakati.')
                 ->modal()
                 ->modalHeading('Tambah Kota')
                 ->modalWidth('2xl')

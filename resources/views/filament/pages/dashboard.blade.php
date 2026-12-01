@@ -133,7 +133,7 @@
                                 </span>
                                 <div class="min-w-0">
                                     <p class="text-xs leading-5 text-slate-600">
-                                        <strong class="font-semibold text-slate-800">{{ $activity->actor?->name ?? 'Admin' }}</strong>
+                                        <strong class="font-semibold text-slate-800">{{ $activity->actor?->nama ?? 'Admin' }}</strong>
                                         {{ match ($activity->action) {
                                             'created' => 'menambahkan',
                                             'updated' => 'memperbarui',
@@ -185,7 +185,7 @@
                             @foreach ($recentBookings as $booking)
                                 <tr>
                                     <td><span class="kartabus-table__bus">{{ $booking->kode_booking }}</span></td>
-                                    <td>{{ $booking->user?->name ?? '-' }}</td>
+                                    <td>{{ $booking->user?->nama ?? '-' }}</td>
                                     <td>{{ $booking->schedule?->route?->nama_rute ?? '-' }}</td>
                                     <td>{{ $booking->tanggal_pemesanan?->locale('id')->isoFormat('D MMM YYYY') }}</td>
                                     <td>Rp {{ number_format((float) $booking->total_harga, 0, ',', '.') }}</td>

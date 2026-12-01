@@ -145,7 +145,7 @@ class Dashboard extends BaseDashboard
             ],
             'recentBookings' => Booking::query()
                 ->with([
-                    'user:id,name',
+                    'user:id_user,nama',
                     'schedule.route:id_route,nama_rute',
                     'schedule.bus:id_bus,nama_bus',
                 ])
@@ -153,7 +153,7 @@ class Dashboard extends BaseDashboard
                 ->limit(5)
                 ->get(),
             'adminActivities' => AdminActivity::query()
-                ->with('actor:id,name')
+                ->with('actor:id_user,nama')
                 ->latest('created_at')
                 ->limit(5)
                 ->get(),

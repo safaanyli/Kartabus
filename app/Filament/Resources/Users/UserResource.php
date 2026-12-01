@@ -50,7 +50,7 @@ class UserResource extends Resource
         return $schema
             ->columns(2)
             ->components([
-                TextEntry::make('name')
+                TextEntry::make('nama')
                     ->label('Nama')
                     ->columnSpanFull(),
                 TextEntry::make('email')
@@ -79,10 +79,10 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('id')
+                TextColumn::make('id_user')
                     ->label('No')
                     ->rowIndex(),
-                TextColumn::make('name')
+                TextColumn::make('nama')
                     ->label('Nama')
                     ->searchable()
                     ->sortable()

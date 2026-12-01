@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -29,6 +30,13 @@ class BookingDetail extends Model
         return [
             'harga_satuan' => 'decimal:2',
         ];
+    }
+
+    public function scopeForNonCancelledSchedule(Builder $query, int $scheduleId): Builder
+    {
+        return $query->whereHas('booking', fn (Builder $bookingQuery): Builder => $bookingQuery
+            ->where('id_schedule', $scheduleId)
+            ->where('status_booking', '!=', 'dibatalkan'));
     }
 
     // Relasi: detail pemesanan dimiliki oleh satu booking

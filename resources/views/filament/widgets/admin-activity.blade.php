@@ -4,7 +4,7 @@
             <div class="flex gap-3 border-b border-gray-100 py-3 last:border-0 dark:border-white/10">
                 <div class="min-w-0 flex-1">
                     <p class="text-sm text-gray-700 dark:text-gray-200">
-                        <strong>{{ $activity->actor?->name ?? 'Admin' }}</strong>
+                        <strong>{{ $activity->actor?->nama ?? 'Admin' }}</strong>
                         {{ match ($activity->action) {
                             'created' => 'menambahkan',
                             'updated' => 'memperbarui',

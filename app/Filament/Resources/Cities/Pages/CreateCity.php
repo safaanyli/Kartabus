@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Cities\Pages;
 
 use App\Filament\Resources\Cities\CityResource;
-use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateCity extends CreateRecord
@@ -14,13 +14,14 @@ class CreateCity extends CreateRecord
 
     protected static ?string $breadcrumb = 'Tambah Kota';
 
-    protected function getCreateFormAction(): Action
+    public function mount(): void
     {
-        return parent::getCreateFormAction()->label('Simpan');
-    }
+        Notification::make()
+            ->title('Penambahan Kota Dinonaktifkan')
+            ->body('Penambahan kota dinonaktifkan sementara sampai kebijakan Jenis Wilayah disepakati.')
+            ->warning()
+            ->send();
 
-    protected function getCancelFormAction(): Action
-    {
-        return parent::getCancelFormAction()->label('Batal');
+        $this->redirect(ListCities::getUrl());
     }
 }

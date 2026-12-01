@@ -98,7 +98,7 @@
                         @forelse ($bookings as $booking)
                             <tr class="transition hover:bg-slate-50">
                                 <td class="whitespace-nowrap px-5 py-3 font-semibold text-slate-800">{{ $booking->kode_booking }}</td>
-                                <td class="whitespace-nowrap px-5 py-3 text-slate-600">{{ $booking->user?->name ?? '-' }}</td>
+                                <td class="whitespace-nowrap px-5 py-3 text-slate-600">{{ $booking->user?->nama ?? '-' }}</td>
                                 <td class="px-5 py-3 text-slate-600">{{ $booking->schedule?->route?->nama_rute ?? '-' }}</td>
                                 <td class="whitespace-nowrap px-5 py-3 text-slate-600">{{ $booking->tanggal_pemesanan?->format('d M Y') }}</td>
                                 <td class="px-5 py-3 text-slate-600">{{ $booking->booking_details_count }}</td>

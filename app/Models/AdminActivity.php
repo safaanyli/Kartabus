@@ -29,6 +29,6 @@ class AdminActivity extends Model
 
     public function actor(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id', 'id');
+        return $this->belongsTo(User::class, 'user_id', 'id_user');
     }
 }
