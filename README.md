@@ -1,256 +1,325 @@
-# KARTABUS — Backoffice Admin
+# KartaBus — Sistem Informasi dan Pemesanan Tiket Bus
 
-**Aplikasi administrasi operasional bus antarkota**
+**KartaBus** adalah sistem informasi dan pemesanan tiket untuk satu perusahaan otobus (PO), yaitu PO KartaBus. Sistem dirancang untuk layanan perjalanan antarkota/kabupaten di Provinsi Jawa Tengah dengan titik keberangkatan dari Purwokerto.
 
-**Ruang lingkup:** Tugas MK 3 — Backoffice Admin KARTABUS
+> **Ruang lingkup pengembangan saat ini:** kelompok sedang mengembangkan bagian **Backoffice Admin** sebagai salah satu bagian dari website KartaBus. Dashboard Admin bukan keseluruhan produk KartaBus.
+
 **Repository:** [safaanyli/backoffice-KartaBus](https://github.com/safaanyli/backoffice-KartaBus)
 
-## 1. Deskripsi
+## 1. Identitas Proyek
 
-KARTABUS adalah aplikasi backoffice untuk membantu administrator mengelola data armada dan operasional layanan bus. Aplikasi menyediakan panel admin berbasis web untuk mengelola bus, kursi, kota, rute, jadwal, pengguna, serta memantau data pemesanan dan laporan.
-
-Proyek ini berfokus pada kebutuhan **Backoffice Admin**. Keberadaan tabel pemesanan dan pembayaran tidak berarti aplikasi sudah menyediakan seluruh alur pemesanan mandiri oleh penumpang.
-
-## 2. Latar Belakang dan Tujuan
-
-Pengelolaan data armada, kursi, kota tujuan, rute, dan jadwal membutuhkan pencatatan yang teratur agar informasi operasional lebih mudah dipelihara dan ditinjau. KARTABUS dikembangkan sebagai proyek pembelajaran untuk menerapkan pengelolaan data melalui aplikasi web dan panel administrasi.
-
-Tujuan pengembangan:
-
-- Menyediakan satu panel admin untuk mengelola data operasional KARTABUS.
-- Menjaga keterkaitan data bus, kursi, rute, jadwal, pengguna, dan pemesanan melalui basis data.
-- Menyediakan ringkasan operasional dan laporan yang dapat ditinjau administrator.
-
-## 3. Ruang Lingkup Aplikasi
-
-Ruang lingkup saat ini adalah Backoffice Admin KARTABUS sesuai tugas MK 3. Panel admin berada di alamat `/admin` dan dilindungi autentikasi serta pemeriksaan peran dan status akun.
-
-Fitur pemesanan dan pembayaran yang ada pada proyek ditujukan untuk administrasi dan pemantauan data yang tersimpan. Aplikasi ini **belum boleh dianggap sebagai sistem transaksi penumpang lengkap** dengan seluruh proses pemesanan mandiri dan pemrosesan pembayaran.
-
-## 4. Teknologi
-
-- **PHP:** proyek menetapkan PHP `^8.3` di `composer.json`; untuk memenuhi spesifikasi tugas, gunakan PHP **8.4.1 atau lebih baru**.
-- **Laravel:** 13 (`^13.17` pada `composer.json`).
-- **Filament:** 5 (`~5.0` pada `composer.json`).
-- **Basis data:** SQLite.
-- **Dependency PHP:** Composer.
-- **Aset antarmuka:** Node.js, NPM, dan Vite.
-- **Pengujian:** Pest melalui Laravel Test Runner.
-
-## 5. Fitur yang Tersedia
-
-Fitur berikut ditemukan pada resource, halaman, widget, dan layanan di source code:
-
-- Dashboard dengan ringkasan bus, kursi, kota, rute, jadwal, pemesanan, pembayaran, aktivitas admin, dan jadwal keberangkatan.
-- Pengelolaan data bus.
-- Pengelolaan kursi per bus serta tampilan ketersediaan kursi untuk jadwal yang dipilih.
-- Peninjauan dan pengelolaan data kota; penambahan kota sedang dinonaktifkan sementara.
-- Pengelolaan rute dan jadwal keberangkatan.
-- Administrasi pengguna dan peran.
-- Peninjauan data pemesanan, detail kursi, dan pembayaran yang tercatat.
-- Halaman laporan dengan filter tanggal, status pemesanan, dan rute, serta ekspor CSV.
-- Pencatatan dan peninjauan aktivitas admin.
-- Filter dan pencarian pada tabel admin yang mendukungnya.
-
-## 6. CRUD Bus dan Kursi Bus
-
-### Data Bus
-
-Resource **Data Bus** menyediakan fungsi tambah, lihat, ubah, dan hapus. Formulirnya memuat nama bus, nomor polisi, kapasitas, tipe bus, status, dan fasilitas tambahan. Nomor polisi harus unik.
-
-Bus yang masih memiliki data kursi atau jadwal tidak dapat dihapus melalui tindakan hapus. Bus tersebut dapat dinonaktifkan sebagai gantinya.
-
-### Data Kursi
-
-Resource **Data Kursi** menyediakan fungsi tambah, lihat, ubah, dan hapus. Setiap kursi terhubung ke satu bus dan memiliki nomor kursi, tipe, serta status aktif/nonaktif. Nomor kursi harus unik dalam bus yang sama, tetapi nomor yang sama dapat digunakan pada bus berbeda.
-
-Halaman kursi memungkinkan admin memilih bus dan jadwal untuk meninjau ketersediaan kursi. Kursi yang memiliki riwayat pemesanan tidak dapat dihapus.
-
-## 7. Relasi Antartabel
-
-Relasi berikut tercermin pada foreign key di migration dan relasi model:
-
-- **roles — users:** satu peran dapat digunakan oleh banyak pengguna; setiap pengguna merujuk ke peran.
-- **buses — bus_seats:** satu bus memiliki banyak kursi.
-- **buses — schedules:** satu bus dapat digunakan pada banyak jadwal.
-- **cities — routes:** setiap rute merujuk ke kota asal dan kota tujuan melalui kolom yang berbeda.
-- **routes — schedules:** satu rute dapat memiliki banyak jadwal.
-- **users — bookings:** satu pengguna dapat memiliki banyak pemesanan.
-- **schedules — bookings:** satu jadwal dapat dirujuk oleh banyak pemesanan.
-- **bookings — booking_details:** satu pemesanan dapat memiliki beberapa detail kursi.
-- **bus_seats — booking_details:** setiap detail pemesanan merujuk ke kursi bus.
-- **bookings — payments:** satu pemesanan dapat memiliki catatan pembayaran.
-- **booking_seat_reservations:** menghubungkan jadwal, kursi, dan pemesanan; pasangan jadwal-kursi menjadi kunci utama untuk mencegah duplikasi reservasi pada jadwal yang sama.
-- **users — admin_activities:** aktivitas dapat merujuk ke pengguna admin yang melakukan tindakan; referensi pengguna boleh kosong jika akun terkait sudah dihapus.
-
-Penghapusan bus, kursi, rute, jadwal, atau data lain yang masih direferensikan dibatasi oleh aturan relasi dan/atau perlindungan tindakan pada panel.
-
-## 8. Struktur Database Utama
-
-Rangkuman berikut mengikuti migration proyek, termasuk migration `align_users_table_with_erd.php` yang menyelaraskan struktur pengguna:
-
-| Tabel | Kolom dan kegunaan utama |
+| Keterangan | Informasi |
 |---|---|
-| `roles` | `id_role`, `nama_role`; data peran seperti Admin dan Penumpang. |
-| `users` | `id_user`, `nama`, `email`, `password_hash`, `id_role`, `no_hp`, `status_aktif`, dan kolom autentikasi/waktu; akun pengguna. |
-| `buses` | `id_bus`, `nama_bus`, `nomor_polisi`, `kelas_bus`, `kapasitas`, `fasilitas`, `status_bus`; data armada. |
-| `bus_seats` | `id_seat`, `id_bus`, `nomor_kursi`, `tipe_kursi`, `status_aktif`; kursi milik bus. Kombinasi `id_bus` dan `nomor_kursi` unik. |
-| `cities` | `id_city`, `nama_kota`, `jenis_wilayah`, `provinsi`; kota yang menjadi asal atau tujuan rute. |
-| `routes` | `id_route`, `id_kota_asal`, `id_kota_tujuan`, `nama_rute`, `status_rute`; hubungan kota asal dan tujuan. |
-| `schedules` | `id_schedule`, `id_bus`, `id_route`, tanggal/jam keberangkatan, estimasi tiba, harga, dan status jadwal. |
-| `bookings` | `id_booking`, `id_user`, `id_schedule`, `kode_booking`, waktu pemesanan, total harga, status, dan timestamps. |
-| `booking_details` | `id_detail`, `id_booking`, `id_seat`, `harga_satuan`; rincian kursi pada pemesanan. |
-| `payments` | `id_payment`, `id_booking`, metode, jumlah, status, waktu bayar, dan timestamps. |
-| `booking_seat_reservations` | `id_schedule`, `id_seat`, `id_booking`; pencatatan reservasi kursi pada jadwal. |
-| `admin_activities` | Pengguna pelaku, tindakan, jenis/ID/label objek, perubahan, dan waktu; jejak aktivitas admin. |
+| Nama sistem | KartaBus |
+| Jenis sistem | Sistem informasi dan pemesanan tiket bus antarkota/kabupaten |
+| Perusahaan otobus | Satu PO, yaitu PO KartaBus |
+| Cakupan layanan rancangan awal | Perjalanan dari Purwokerto ke kota/kabupaten di Provinsi Jawa Tengah |
+| Satuan pendidikan | SMK Telkom Purwokerto |
+| Kejuruan | PPLG |
+| Kelas | XI |
+| Mata pelajaran pada dokumen kebutuhan | Basis Data |
+| Teknologi backend | Laravel 13 dan PHP |
+| Panel administrasi | Filament 5 |
+| Database | SQLite |
 
-Migration Laravel juga membuat tabel pendukung framework, seperti sesi, cache, antrean pekerjaan, dan token pemulihan kata sandi.
+## 2. Latar Belakang
 
-Tidak ditemukan berkas ERD terpisah di repository saat dokumentasi ini diperiksa. Karena itu, rangkuman struktur dan relasi di atas merujuk langsung pada migration yang tersedia; cocokkan kembali dengan ERD kelompok apabila ERD disimpan di luar repository.
+Pemesanan tiket bus antarkota/kabupaten dapat dilakukan melalui loket, agen, atau komunikasi langsung dengan perusahaan otobus. Calon penumpang dapat mengalami kesulitan ketika harus mencari informasi jadwal, tarif, kelas bus, fasilitas, dan ketersediaan kursi melalui saluran yang berbeda. Di sisi perusahaan, pengelolaan armada, jadwal, dan transaksi secara manual dapat meningkatkan risiko kesalahan pencatatan serta menyulitkan penyusunan laporan.
 
-## 9. Anggota Kelompok
+KartaBus dirancang sebagai sistem digital untuk satu PO. Sistem direncanakan menyediakan informasi perjalanan, pemilihan kursi, pemesanan, pencatatan pembayaran, dan tiket elektronik. Admin mengelola data operasional agar informasi yang nantinya digunakan penumpang tersimpan secara terpusat.
 
-Identitas anggota, NIM, kelas, dan nama ketua tidak ditemukan pada file proyek yang diperiksa. Lengkapi bagian ini berdasarkan data kelompok yang benar:
+## 3. Tujuan Sistem
 
-| Anggota | Nama | NIM | Kelas |
-|---|---|---|---|
-| Anggota 1 | TODO | TODO | TODO |
-| Anggota 2 | TODO | TODO | TODO |
-| Anggota 3 | TODO | TODO | TODO |
-| Anggota lain (jika ada) | TODO | TODO | TODO |
+- Menyediakan sistem digital untuk pengelolaan operasional dan pemesanan tiket pada PO KartaBus.
+- Memudahkan penumpang memperoleh informasi rute, jadwal, tarif, kelas bus, fasilitas, dan kursi.
+- Mendukung registrasi, login, pencarian perjalanan, pemilihan kursi, pemesanan, dan akses tiket elektronik sesuai tahap implementasi sistem.
+- Memudahkan Admin mengelola data bus, kursi, rute, jadwal, tarif, akun, dan pemesanan.
+- Menyimpan data armada dan transaksi secara terstruktur agar dapat ditelusuri dan dilaporkan.
 
-**Ketua kelompok:** TODO — tentukan dari anggota yang sebenarnya.
+## 4. Aktor dan Bagian Website
 
-## 10. Pembagian Tugas dan Tanggung Jawab
+Sistem KartaBus dirancang untuk dua aktor utama:
 
-Pembagian tugas per anggota belum tercatat pada file proyek. Isi berdasarkan kontribusi nyata, bukan perkiraan:
+### 4.1 Admin
 
-| Anggota | Tugas dan tanggung jawab |
+Admin mengelola operasional PO KartaBus, termasuk data bus, kursi, kota, rute, jadwal, tarif, akun penumpang, pemesanan, pembayaran, dan laporan. Admin mengakses fungsi administrasi melalui Dashboard Admin yang merupakan bagian dari website KartaBus.
+
+### 4.2 Penumpang
+
+Penumpang merupakan calon pelanggan layanan bus KartaBus. Dalam rancangan sistem, penumpang dapat mendaftar dan login, mencari perjalanan, melihat detail perjalanan, memilih kursi, membuat pemesanan, menyelesaikan proses pembayaran yang disediakan, serta melihat e-ticket dan riwayat pemesanan.
+
+### 4.3 Status implementasi
+
+Repository pada tahap pengembangan ini terutama berisi implementasi **Backoffice Admin**. Fitur sisi Penumpang yang tercantum dalam dokumen kebutuhan merupakan ruang lingkup rancangan sistem dan tidak boleh dianggap sudah tersedia seluruhnya hanya karena tabel atau model terkait sudah ada di database.
+
+## 5. Aturan Bisnis Utama
+
+1. KartaBus hanya merepresentasikan satu perusahaan otobus; sistem tidak menyediakan pilihan atau pengelolaan PO lain.
+2. Rute layanan versi awal berangkat dari Purwokerto menuju kota/kabupaten di Provinsi Jawa Tengah.
+3. Kota Asal pada data rute ditetapkan sebagai Purwokerto dan bukan pilihan yang dapat diubah Admin. Kota Tujuan tetap dipilih sesuai data kota yang tersedia.
+4. Data bus, kursi, rute, jadwal, tarif, dan status perjalanan dikelola oleh Admin yang telah terautentikasi dan berwenang.
+5. Penumpang hanya boleh mengakses profil dan riwayat pemesanannya sendiri sesuai hak akses yang diterapkan.
+6. Satu pemesanan terhubung ke satu jadwal dan dapat berisi satu atau lebih kursi.
+7. Kursi yang sama tidak boleh memiliki dua pemesanan aktif pada jadwal yang sama.
+8. Penghapusan data yang masih memiliki riwayat atau relasi penting harus dibatasi agar integritas data tetap terjaga.
+
+## 6. Fitur Website dan Status Pengembangan
+
+Daftar berikut membedakan fungsi website yang dirancang dalam dokumen kebutuhan dengan bagian Backoffice Admin yang telah tersedia pada repository. Status perlu ditinjau kembali ketika fitur baru digabungkan ke branch `main`.
+
+| Bagian/Fitur | Keterangan |
 |---|---|
-| Anggota 1 — TODO | TODO — lengkapi sesuai pekerjaan yang benar-benar dilakukan. |
-| Anggota 2 — TODO | TODO — lengkapi sesuai pekerjaan yang benar-benar dilakukan. |
-| Anggota 3 — TODO | TODO — lengkapi sesuai pekerjaan yang benar-benar dilakukan. |
-| Anggota lain (jika ada) — TODO | TODO — lengkapi sesuai pekerjaan yang benar-benar dilakukan. |
+| Dashboard Admin | Ringkasan informasi dan statistik operasional untuk Admin. |
+| Data Bus | Pengelolaan data armada, termasuk nama bus, nomor polisi, kelas, kapasitas, fasilitas, dan status. |
+| Data Kursi Bus | Pengelolaan nomor, tipe, dan status aktif kursi yang terhubung dengan bus. |
+| Denah Kursi | Tampilan kursi berdasarkan bus dan jadwal yang dipilih; ketersediaan dihitung sesuai data pemesanan/reservasi. |
+| Data Kota | Daftar kota yang digunakan sebagai asal/tujuan rute. Penambahan kota sementara dinonaktifkan; data yang tersedia masih dapat dilihat dan diedit sesuai aturan aplikasi. |
+| Data Rute | Pengelolaan rute dari Purwokerto menuju kota tujuan yang tersedia. |
+| Data Jadwal | Pengelolaan jadwal bus untuk rute tertentu, termasuk tanggal, waktu, estimasi tiba, tarif, dan status. |
+| Data Pengguna | Peninjauan akun, peran, dan status aktif sesuai kewenangan Admin. |
+| Pemesanan | Administrasi dan pemantauan data pemesanan sesuai fungsi yang tersedia pada Backoffice. |
+| Laporan | Ringkasan data operasional dan ekspor laporan yang disediakan aplikasi. |
+| Audit Trail | Pencatatan dan peninjauan aktivitas administrator. |
+| Sisi Penumpang | Dirancang dalam SRS; kelengkapan implementasi antarmuka dan alur penumpang harus dinilai terpisah dari Backoffice Admin. |
+| Pembayaran dan E-ticket | Termasuk dalam rancangan sistem; tidak berarti integrasi payment gateway atau seluruh alur transaksi riil sudah tersedia. |
 
-**Tanggung jawab ketua kelompok:** TODO — cantumkan nama anggota dan tanggung jawab yang disepakati.
+## 7. CRUD Bus dan Kursi Bus
+
+### 7.1 Data Bus
+
+Backoffice menyediakan pengelolaan data bus melalui operasi Create, Read, Update, dan Delete (CRUD). Data bus mencakup nama bus, nomor polisi, kelas bus, kapasitas, fasilitas, dan status bus. Nomor polisi harus unik. Penghapusan bus dibatasi apabila bus masih memiliki data yang bergantung padanya.
+
+### 7.2 Data Kursi Bus
+
+Data kursi dikelola berdasarkan bus yang dipilih. Setiap kursi memiliki relasi ke satu bus melalui foreign key `id_bus`. Kombinasi `id_bus` dan `nomor_kursi` dibuat unik sehingga nomor kursi dapat sama pada bus berbeda, tetapi tidak boleh ganda pada bus yang sama.
+
+Halaman Denah Kursi menampilkan susunan kursi untuk bus dan jadwal yang dipilih. Status operasional kursi (aktif/nonaktif) dibedakan dari ketersediaan kursi pada suatu jadwal (tersedia/dipesan).
+
+## 8. Teknologi yang Digunakan
+
+| Teknologi | Penggunaan |
+|---|---|
+| PHP | Bahasa pemrograman backend. Gunakan versi minimal yang dibutuhkan dependency terpasang; environment pengembangan kelompok menggunakan PHP Herd 8.5.13. |
+| Laravel 13 | Framework aplikasi web. Versi pada lock file: 13.43.0. |
+| Filament 5 | Framework panel administrasi. Versi pada lock file: 5.12.0. |
+| SQLite | Database yang digunakan oleh konfigurasi proyek. |
+| Composer | Manajemen dependency PHP. |
+| Node.js dan NPM | Manajemen dependency dan proses build aset frontend. Lock file frontend memuat dependency yang memerlukan Node.js 22.13.0 atau lebih baru. |
+| Vite | Build tool untuk aset frontend. |
+| Pest / Laravel Test Runner | Menjalankan pengujian otomatis. |
+| Git dan GitHub | Version control dan kolaborasi kelompok. |
+
+**Catatan versi PHP:** `composer.json` mendeklarasikan constraint PHP `^8.3`, sedangkan pemeriksaan platform pada dependency yang saat ini terpasang meminta PHP minimal `8.4.1`. Untuk menyamakan environment kelompok, gunakan PHP Herd 8.5.13.
+
+## 9. Struktur Database dan Relasi
+
+Database menggunakan primary key dan foreign key untuk menjaga keterkaitan data. Tabel inti pada rancangan KartaBus meliputi:
+
+| Tabel | Fungsi |
+|---|---|
+| `roles` | Menyimpan jenis peran pengguna, seperti Admin dan Penumpang. |
+| `users` | Menyimpan akun pengguna dan informasi autentikasi. |
+| `buses` | Menyimpan data armada PO KartaBus. |
+| `bus_seats` | Menyimpan konfigurasi kursi untuk setiap bus. |
+| `cities` | Menyimpan data kota/kabupaten yang digunakan pada rute. |
+| `routes` | Menyimpan hubungan kota asal dan kota tujuan. |
+| `schedules` | Menyimpan jadwal bus pada suatu rute beserta tarif. |
+| `bookings` | Menyimpan header transaksi pemesanan. |
+| `booking_details` | Menyimpan rincian kursi dalam pemesanan. |
+| `payments` | Menyimpan catatan pembayaran atau simulasi pembayaran. |
+
+Relasi utama:
+
+- `roles` 1:N `users`.
+- `buses` 1:N `bus_seats`.
+- `cities` 1:N `routes` sebagai kota asal.
+- `cities` 1:N `routes` sebagai kota tujuan.
+- `routes` 1:N `schedules`.
+- `buses` 1:N `schedules`.
+- `users` 1:N `bookings`.
+- `schedules` 1:N `bookings`.
+- `bookings` 1:N `booking_details`.
+- `bus_seats` 1:N `booking_details`.
+- `bookings` 1:N `payments`.
+
+### Tabel pendukung implementasi
+
+Repository juga memiliki tabel pendukung implementasi, antara lain:
+
+- `booking_seat_reservations` untuk mendukung pencatatan reservasi kursi berdasarkan jadwal dan mencegah reservasi ganda.
+- `admin_activities` untuk mencatat aktivitas administrator.
+- Tabel bawaan Laravel untuk kebutuhan migration, cache, dan antrean pekerjaan.
+
+Tabel pendukung tersebut perlu dibaca bersama migration aktual ketika memeriksa struktur database. Diagram ERD kelompok tetap menjadi acuan rancangan entitas inti.
+
+## 10. Identitas dan Pembagian Tugas Kelompok
+
+| No. | Nama Anggota | Tanggung Jawab |
+|---|---|---|
+| 1 | Fiona Embun Pertiwi | Frontend |
+| 2 | Khairani Nirmala Putri | Project Manager (PM) |
+| 3 | Nayla Azkia Rahmatika | UI/UX Designer |
+| 4 | Safa Anindya Lituhayu | Backend |
+
+Pembagian tanggung jawab di atas merupakan jobdesk kelompok. Kontribusi pada dokumentasi, pengujian, atau penyempurnaan fitur dapat dilakukan bersama sesuai pembagian pekerjaan tahap pengembangan.
 
 ## 11. Persyaratan Sistem
 
-- PHP **8.4.1 atau lebih baru**; `composer.json` saat ini mendeklarasikan `^8.3`.
-- Ekstensi PHP yang dibutuhkan Laravel, termasuk PDO dan driver PDO SQLite.
+Persiapkan perangkat dan perangkat lunak berikut:
+
+- Windows 10/11 atau sistem operasi yang mendukung kebutuhan Laravel.
+- PHP yang memenuhi kebutuhan dependency proyek; disarankan PHP Herd 8.5.13.
+- Ekstensi PHP yang diperlukan Laravel dan SQLite/PDO SQLite.
 - Composer.
-- Node.js yang sesuai dengan dependency frontend; gunakan Node.js **22.13 atau lebih baru** untuk memenuhi batas engine dependency pada lock file.
-- NPM.
+- Node.js 22.13.0 atau lebih baru beserta NPM.
 - Git.
-- Terminal PowerShell untuk perintah instalasi di bawah.
+- Visual Studio Code atau editor kode sejenis.
 
-## 12. Instalasi
+## 12. Instalasi dan Konfigurasi
 
-Perintah berikut ditulis untuk PowerShell pada Windows. Repository GitHub proyek adalah [safaanyli/backoffice-KartaBus](https://github.com/safaanyli/backoffice-KartaBus).
+Perintah berikut menggunakan Windows PowerShell. Sesuaikan konfigurasi lokal apabila menggunakan sistem operasi lain.
 
-1. Clone repository dan masuk ke direktori proyek:
-
-   ```powershell
-   git clone https://github.com/safaanyli/backoffice-KartaBus.git
-   Set-Location backoffice-KartaBus
-   ```
-
-2. Pasang dependency PHP:
-
-   ```powershell
-   composer install
-   ```
-
-3. Siapkan file lingkungan lokal jika belum ada:
-
-   ```powershell
-   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-   ```
-
-   `.env` adalah file konfigurasi lokal dan tidak boleh dimasukkan ke repository. Jangan membagikan isinya.
-
-4. Siapkan file database SQLite lokal apabila belum ada:
-
-   ```powershell
-   if (-not (Test-Path 'database\database.sqlite')) {
-       New-Item -ItemType File -Path 'database\database.sqlite' | Out-Null
-   }
-   ```
-
-   Konfigurasi `config/database.php` menggunakan koneksi SQLite dan secara default menunjuk ke `database/database.sqlite`. Pastikan koneksi SQLite aktif di konfigurasi lokal. File database berada di luar source code dan dicakup oleh `database/.gitignore`; jangan tambahkan atau commit file tersebut.
-
-5. Buat kunci aplikasi secara lokal:
-
-   ```powershell
-   php artisan key:generate
-   ```
-
-   Perintah ini menulis kunci ke konfigurasi lokal. Jangan menyalin atau membagikan nilainya.
-
-6. Pasang dependency frontend dan buat aset produksi:
-
-   ```powershell
-   npm ci
-   npm run build
-   ```
-
-7. Jalankan migration untuk membuat skema:
-
-   ```powershell
-   php artisan migrate
-   ```
-
-## 13. Menjalankan Aplikasi
-
-Jalankan server pengembangan Laravel:
+### 12.1 Clone repository
 
 ```powershell
-php artisan serve
+git clone https://github.com/safaanyli/backoffice-KartaBus.git
+cd backoffice-KartaBus
 ```
 
-Buka `http://127.0.0.1:8000` untuk server lokal dan `http://127.0.0.1:8000/admin` untuk panel admin.
-
-Panel hanya dapat diakses akun yang aktif dengan peran **Admin**. Seeder proyek tidak menyediakan akun Admin demo maupun kredensial login siap pakai. `DatabaseSeeder` membuat peran dan satu pengguna uji dari factory yang berperan sebagai Penumpang, bukan Admin. Siapkan akun Admin melalui mekanisme administrasi proyek yang sah sebelum mencoba login.
-
-## 14. Pengujian Otomatis
-
-Jalankan seluruh pengujian dengan skrip Composer yang tersedia:
+### 12.2 Instal dependency PHP
 
 ```powershell
-composer test
+composer install
 ```
 
-Skrip `test` membersihkan konfigurasi cache lalu menjalankan `php artisan test`. Konfigurasi pengujian di `phpunit.xml` menggunakan SQLite in-memory (`:memory:`), sehingga pengujian tidak memerlukan database SQLite lokal untuk pengembangan.
-
-## 15. Seeder Data Bus dan Kursi
-
-Seeder berikut tersedia di `database/seeders`:
-
-- `RoleSeeder` menambahkan atau memperbarui peran Admin dan Penumpang.
-- `BusSeeder` mengisi katalog bus hingga minimal 10 bus bila jumlah data bus masih kurang; data dengan nomor polisi yang sudah ada tidak ditimpa.
-- `BusSeatSeeder` melengkapi kursi setiap bus hingga kapasitasnya. Seeder ini memerlukan setidaknya satu bus dan akan menghentikan proses jika jumlah kursi yang sudah ada melebihi kapasitas bus.
-- `DatabaseSeeder` menjalankan `RoleSeeder`, kemudian membuat satu pengguna uji. Seeder ini **tidak** menjalankan `BusSeeder` atau `BusSeatSeeder`.
-
-Untuk menambahkan data bus dan kursi secara berurutan setelah migration:
+### 12.3 Siapkan file environment
 
 ```powershell
-php artisan db:seed --class="Database\Seeders\RoleSeeder"
+Copy-Item .env.example .env
+```
+
+Atur koneksi database pada `.env` agar menggunakan SQLite sesuai konfigurasi proyek. Jangan membagikan file `.env` karena dapat berisi konfigurasi rahasia.
+
+### 12.4 Siapkan file SQLite
+
+Jika file database belum ada, buat file SQLite lokal:
+
+```powershell
+if (!(Test-Path database/database.sqlite)) {
+    New-Item -ItemType File -Path database/database.sqlite | Out-Null
+}
+```
+
+Pastikan konfigurasi `DB_CONNECTION` menggunakan `sqlite`. Periksa `config/database.php` dan `.env.example` apabila lokasi database perlu ditentukan secara eksplisit.
+
+### 12.5 Buat application key
+
+```powershell
+php artisan key:generate
+```
+
+### 12.6 Instal dependency frontend dan build aset
+
+```powershell
+npm ci
+npm run build
+```
+
+### 12.7 Jalankan migration
+
+```powershell
+php artisan migrate
+```
+
+Perintah ini membuat struktur database sesuai migration yang tersedia pada repository. Pastikan database yang digunakan adalah database lokal baru atau database pengembangan yang telah dicadangkan.
+
+## 13. Menyiapkan Data Awal
+
+Seeder yang tersedia memiliki fungsi berbeda:
+
+| Seeder | Fungsi |
+|---|---|
+| `RoleSeeder` | Memastikan data peran tersedia. |
+| `DatabaseSeeder` | Memanggil `RoleSeeder` dan membuat pengguna melalui `UserFactory` sesuai implementasi saat ini. |
+| `BusSeeder` | Melengkapi katalog hingga minimal 10 bus tanpa menimpa bus yang sudah ada. |
+| `BusSeatSeeder` | Melengkapi kursi setiap bus sesuai kapasitas dan menghindari nomor kursi ganda pada bus yang sama. |
+
+`DatabaseSeeder` tidak otomatis memanggil `BusSeeder` maupun `BusSeatSeeder`. Pada database pengembangan baru, jalankan seeder dengan urutan berikut:
+
+```powershell
+php artisan db:seed
 php artisan db:seed --class="Database\Seeders\BusSeeder"
 php artisan db:seed --class="Database\Seeders\BusSeatSeeder"
 ```
 
-Jika hanya ingin menyiapkan katalog bus dan kursi, dua perintah terakhir adalah yang diperlukan. Seeder dapat dijalankan kembali untuk melengkapi data tanpa mengganti data bus atau kursi yang sudah ada. Perintah ini merupakan petunjuk; seeder tidak dijalankan sebagai bagian dari penyusunan dokumentasi ini.
+Jalankan seeder pada database lokal yang telah disiapkan. Cadangkan database terlebih dahulu apabila sudah berisi data penting. Seeder Bus dan Kursi dirancang untuk melengkapi data; hasil aktual bergantung pada data yang sudah ada dan kapasitas masing-masing bus.
 
-## 16. Repository GitHub
+**Akun Admin:** seeder bawaan yang diperiksa tidak menyediakan kredensial Admin demo siap pakai. Akun Admin perlu disiapkan oleh pengelola proyek melalui mekanisme yang sah. Jangan mengasumsikan akun atau password tertentu.
 
-Repository proyek: [https://github.com/safaanyli/backoffice-KartaBus](https://github.com/safaanyli/backoffice-KartaBus). URL tersebut sesuai dengan remote `origin` yang dikonfigurasi pada repository lokal saat README ini diperiksa.
+## 14. Menjalankan Aplikasi
 
-## 17. Catatan Pengembangan dan Keterbatasan
+Untuk menjalankan lingkungan pengembangan Laravel dan aset frontend:
 
-- Seluruh perjalanan KARTABUS dirancang berangkat dari **Purwokerto**. Formulir rute menetapkan Purwokerto sebagai kota asal; dashboard dan ringkasan keberangkatan juga memfilter perjalanan dari kota tersebut.
-- Fitur **Jenis Wilayah** sementara dinonaktifkan dari UI karena keputusan klasifikasi belum disepakati. Kolom `jenis_wilayah` tetap dipertahankan pada tabel `cities`; jangan menganggap kolom tersebut telah dihapus dari database.
-- Penambahan kota dinonaktifkan sementara sampai kebijakan Jenis Wilayah disepakati.
-- Data pemesanan, detail kursi, dan pembayaran tersedia untuk keperluan administrasi dan pelaporan. Proyek ini belum menyediakan keseluruhan aplikasi penumpang atau menjamin proses transaksi/pembayaran end-to-end.
-- Seeder `DatabaseSeeder` bukan seeder akun Admin dan tidak membuat kredensial Admin demo.
-- Identitas anggota, pembagian tugas, dan berkas ERD kelompok perlu dilengkapi atau dirujuk oleh kelompok sebelum penilaian.
-- Database SQLite lokal, `.env`, `vendor`, dan `node_modules` merupakan data/artefak lokal; jangan masukkan ke commit repository.
+```powershell
+composer run dev
+```
+
+Biarkan proses tersebut tetap berjalan selama aplikasi digunakan. Buka alamat panel administrasi:
+
+```text
+http://127.0.0.1:8000/admin/login
+```
+
+Panel Admin memerlukan autentikasi dan pemeriksaan hak akses sesuai peran serta status akun.
+
+## 15. Menjalankan Pengujian
+
+Jalankan seluruh pengujian otomatis dengan:
+
+```powershell
+php artisan test
+```
+
+Untuk keluaran yang lebih ringkas:
+
+```powershell
+php artisan test --compact
+```
+
+Pengujian proyek menggunakan Laravel Test Runner dan Pest. Konfigurasi pengujian pada `phpunit.xml` menggunakan database pengujian SQLite in-memory agar pengujian tidak menggunakan database pengembangan utama.
+
+Hasil pengujian dapat berubah mengikuti perubahan source code. Jumlah test yang lulus harus diambil dari hasil eksekusi terbaru, bukan dianggap tetap berdasarkan dokumentasi ini.
+
+## 16. Aturan Pengembangan dan Kolaborasi GitHub
+
+Repository resmi kelompok:
+
+[https://github.com/safaanyli/backoffice-KartaBus](https://github.com/safaanyli/backoffice-KartaBus)
+
+Alur kolaborasi yang digunakan:
+
+1. Anggota melakukan clone repository.
+2. Anggota membuat branch pekerjaan masing-masing.
+3. Perubahan kode dikerjakan pada branch tersebut.
+4. Anggota memeriksa perubahan dan menjalankan pengujian yang relevan.
+5. Anggota membuat commit dengan pesan yang menjelaskan perubahan.
+6. Anggota melakukan push branch ke GitHub.
+7. Anggota membuat Pull Request ke `main`.
+8. Pemilik repository meninjau dan menggabungkan Pull Request setelah perubahan dinilai sesuai.
+
+Jangan memasukkan `.env`, database SQLite lokal, `vendor`, atau `node_modules` ke repository.
+
+## 17. Catatan Pengembangan dan Batasan
+
+1. KartaBus dirancang untuk satu PO, yaitu PO KartaBus.
+2. Rute versi awal berangkat dari Purwokerto menuju kota/kabupaten di Jawa Tengah.
+3. Fitur `jenis_wilayah` sementara disembunyikan dari antarmuka Admin karena klasifikasinya belum disepakati kelompok. Kolom database tetap dipertahankan dan nilai data lama tidak diubah.
+4. Penambahan kota sementara dinonaktifkan pada antarmuka Admin. Kota yang sudah tersedia masih dapat digunakan pada data rute dan dikelola sesuai fungsi yang diizinkan.
+5. Repository pada tahap ini berfokus pada Backoffice Admin. Keberadaan tabel atau model Penumpang, Pemesanan, dan Pembayaran tidak dengan sendirinya membuktikan seluruh antarmuka dan alur Penumpang telah selesai.
+6. Integrasi payment gateway eksternal, pelacakan GPS real-time, dan fitur lain yang dinyatakan di luar ruang lingkup SRS tidak boleh dianggap tersedia apabila belum diimplementasikan.
+7. Database lokal dan file `.env` tidak disertakan dalam repository.
+
+---
+
+**KartaBus — Sistem Informasi dan Pemesanan Tiket Bus**
+Dokumentasi proyek pengembangan — SMK Telkom Purwokerto, Kejuruan PPLG.
